@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White background + centered logo -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Always white, regardless of system theme -->
+    <item android:drawable="@android:color/white" />
+
+    <!-- Centered logo -->
+    <item
+        android:width="160dp"
+        android:height="160dp"
+        android:gravity="center">
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_logo" />
+    </item>
+</layer-list>
+

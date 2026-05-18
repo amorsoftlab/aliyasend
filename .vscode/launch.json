@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Wide_send (Debug Mode)",
+      "request": "launch",
+      "type": "dart",
+      "program": "app/lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "flutterMode": "debug",
+      "dart.debugExternalPackageLibraries": false,
+      "dart.debugSdkLibraries": false
+    }
+  ]
+}

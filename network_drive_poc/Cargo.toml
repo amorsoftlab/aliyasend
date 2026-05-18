@@ -1,0 +1,11 @@
+[package]
+name = "network_drive_poc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dav-server = { version = "0.5", features = ["hyper"] }
+hyper = { version = "0.14", features = ["server", "tcp", "http1", "http2", "stream"] }
+tokio = { version = "1.30", features = ["full", "io-util", "net"] }
+log = "0.4"
+env_logger = "0.10"
