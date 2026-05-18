@@ -3,6 +3,7 @@ import 'package:localsend_app/config/aetheric_theme.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:localsend_app/provider/update_provider.dart';
+import 'package:localsend_app/provider/version_provider.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 
 class AboutPage extends StatelessWidget {
@@ -118,11 +119,18 @@ class AboutPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 48),
-          const Center(
-            child: Text(
-              'Version 1.17.0 (Aetheric Build)',
-              style:
-                  TextStyle(color: AethericColors.textSecondary, fontSize: 12),
+          Center(
+            child: Consumer(
+              builder: (context, ref) {
+                final version = ref.watch(versionProvider).maybeWhen(
+                      data: (d) => d,
+                      orElse: () => '1.17.3',
+                    );
+                return Text(
+                  'Version $version (Aetheric Build)',
+                  style: const TextStyle(color: AethericColors.textSecondary, fontSize: 12),
+                );
+              },
             ),
           ),
           const SizedBox(height: 50),
