@@ -33,9 +33,10 @@ class UpdateNotifier extends Notifier<UpdateState> {
   UpdateState init() => UpdateState.empty();
 
   Future<void> checkForUpdates({bool silent = true, required BuildContext context}) async {
+    String currentVersionStr = '';
     try {
       final info = await PackageInfo.fromPlatform();
-      final currentVersionStr = info.version;
+      currentVersionStr = info.version;
 
       final client = RhttpClient.createSync(
         settings: const ClientSettings(
@@ -91,6 +92,27 @@ class UpdateNotifier extends Notifier<UpdateState> {
       } else if (!silent && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('You are on the latest version!')),
+        );
+      }
+    } on RhttpStatusCodeException catch (e) {
+      if (e.statusCode == 404) {
+        state = UpdateState(
+          hasUpdate: false,
+          latestVersion: 'No releases yet',
+          currentVersion: currentVersionStr,
+          downloadUrl: '',
+          changelog: '',
+        );
+        if (!silent && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('No releases published on GitHub yet!')),
+          );
+        }
+        return;
+      }
+      if (!silent && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to check for updates: $e')),
         );
       }
     } catch (e) {
