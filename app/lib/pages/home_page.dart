@@ -31,6 +31,7 @@ import 'package:localsend_app/provider/receive_history_provider.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/provider/local_ip_provider.dart';
+import 'package:localsend_app/provider/update_provider.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
@@ -87,6 +88,10 @@ class _HomePageState extends State<HomePage> with Refena {
       final devices = ref.read(nearbyDevicesProvider).devices;
       if (devices.isEmpty) {
         await ref.global.dispatchAsync(StartSmartScan(forceLegacy: false));
+      }
+
+      if (context.mounted) {
+        unawaited(ref.notifier(updateProvider).checkForUpdates(silent: true, context: context));
       }
 
       if (ref.read(persistenceProvider).isFirstAppStart) {

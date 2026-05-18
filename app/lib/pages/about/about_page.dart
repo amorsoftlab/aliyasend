@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:localsend_app/config/aetheric_theme.dart';
 import 'package:localsend_app/widget/responsive_list_view.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:localsend_app/provider/update_provider.dart';
+import 'package:refena_flutter/refena_flutter.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -91,6 +93,29 @@ class AboutPage extends StatelessWidget {
             content:
                 'This application is a modified version of LocalSend, a free and open-source cross-platform communication tool. We have enhanced the UI with the Aetheric Design System to provide a more premium feel.',
             icon: Icons.info_outline_rounded,
+          ),
+          const SizedBox(height: 24),
+          _buildAboutCard(
+            title: 'Check for Updates',
+            content: 'Check if there is a new premium version of Aliyaa Send available on GitHub.',
+            icon: Icons.system_update_alt_rounded,
+            extra: Consumer(
+              builder: (context, ref) {
+                return ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AethericColors.accentPurple,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  ),
+                  onPressed: () async {
+                    await ref.notifier(updateProvider).checkForUpdates(silent: false, context: context);
+                  },
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: const Text('Check Now', style: TextStyle(fontWeight: FontWeight.bold)),
+                );
+              },
+            ),
           ),
           const SizedBox(height: 48),
           const Center(
