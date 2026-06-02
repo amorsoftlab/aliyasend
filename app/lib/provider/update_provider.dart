@@ -81,7 +81,7 @@ class UpdateNotifier extends Notifier<UpdateState> {
       );
 
       final response = await client.get(
-        'https://api.github.com/repos/guhandesktop-beep/aliyaa_send_versions/releases/latest',
+        'https://api.github.com/repos/amorsoftlab/aliyasend/releases/latest',
         headers: const HttpHeaders.rawMap({
           'User-Agent': 'Aliyaa-Send-App',
           'Accept': 'application/vnd.github.v3+json',
@@ -94,7 +94,7 @@ class UpdateNotifier extends Notifier<UpdateState> {
       final latestTag = data['tag_name'] as String? ?? '';
       final latestVersionStr = latestTag.replaceAll(RegExp(r'[^0-9.]'), '');
       final changelog = data['body'] as String? ?? '';
-      final releaseUrl = data['html_url'] as String? ?? 'https://github.com/guhandesktop-beep/aliyaa_send_versions/releases';
+      final releaseUrl = data['html_url'] as String? ?? 'https://github.com/amorsoftlab/aliyasend/releases';
 
       // Find platform specific download asset (apk or exe)
       String downloadUrl = releaseUrl;
